@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
-  base: '/poc-staging-astro',
+  base: '/yoyo-study-games',
   vite: {
     plugins: [tailwindcss()],
   },
