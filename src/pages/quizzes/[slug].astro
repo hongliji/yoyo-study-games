@@ -99,7 +99,7 @@ const totalQuestions = quiz.questions.length;
         type="button"
         class="px-6 py-3 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl shadow transition"
       >
-        重來一次
+        再試一次
       </button>
     </div>
   </div>
@@ -237,7 +237,7 @@ const totalQuestions = quiz.questions.length;
     summaryCard.classList.remove('hidden');
     if (score === questionsData.length) {
       summaryTitle.innerText = '滿分喔! 🎉';
-      summaryText.innerText = `太厲害了! 總共${questionsData.length}你全對了!`;
+      summaryText.innerText = `太厲害了! 總共${questionsData.length}題，你全對了!`;
     } else if (score >= Math.ceil(questionsData.length / 2)) {
       summaryTitle.innerText = '很不錯! 👍';
       summaryText.innerText = `你答對了${score}題，總共有${questionsData.length}題。檢查一下答錯的地方，再試一次!`;
