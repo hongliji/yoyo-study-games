@@ -54,7 +54,7 @@ const totalQuestions = quiz.questions.length;
         <i class="fa-solid fa-circle-info text-indigo-500"></i> 填充題，如何作答
       </h2>
       <p class="text-sm text-slate-600 mt-1">
-        Fill in the missing words using the first and last letters as clues. Answers are case-insensitive.
+        根據開頭、結尾的字母，在空格處填入正確的英語單字，記得調整時態。
       </p>
     </div>
     <div class="flex items-center gap-3 w-full sm:w-auto">
@@ -99,7 +99,7 @@ const totalQuestions = quiz.questions.length;
         type="button"
         class="px-6 py-3 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl shadow transition"
       >
-        Try Again
+        重來一次
       </button>
     </div>
   </div>
@@ -130,7 +130,7 @@ const totalQuestions = quiz.questions.length;
                 ${index + 1}
               </span>
               <button type="button" onclick="toggleHint(${q.id})" class="text-xs text-slate-400 hover:text-indigo-600 transition flex items-center gap-1">
-                <i class="fa-regular fa-lightbulb"></i> <span id="hint-btn-text-${q.id}">Show Hint</span>
+                <i class="fa-regular fa-lightbulb"></i> <span id="hint-btn-text-${q.id}">提示</span>
               </button>
             </div>
 
@@ -184,10 +184,10 @@ const totalQuestions = quiz.questions.length;
     const hintBtnText = document.getElementById(`hint-btn-text-${id}`);
     if (hintBox.classList.contains('hidden')) {
       hintBox.classList.remove('hidden');
-      hintBtnText.innerText = 'Hide Hint';
+      hintBtnText.innerText = '隱藏提示';
     } else {
       hintBox.classList.add('hidden');
-      hintBtnText.innerText = 'Show Hint';
+      hintBtnText.innerText = '提示';
     }
   };
 
@@ -236,14 +236,14 @@ const totalQuestions = quiz.questions.length;
     const score = updateScore();
     summaryCard.classList.remove('hidden');
     if (score === questionsData.length) {
-      summaryTitle.innerText = 'Perfect Score! 🎉';
-      summaryText.innerText = `Outstanding! You correctly identified all ${questionsData.length} vocabulary words!`;
+      summaryTitle.innerText = '滿分喔! 🎉';
+      summaryText.innerText = `太厲害了! 總共${questionsData.length}你全對了!`;
     } else if (score >= Math.ceil(questionsData.length / 2)) {
-      summaryTitle.innerText = 'Good Job! 👍';
-      summaryText.innerText = `You scored ${score} out of ${questionsData.length}. Review the missed terms and try again!`;
+      summaryTitle.innerText = '很不錯! 👍';
+      summaryText.innerText = `你答對了${score}題，總共有${questionsData.length}題。檢查一下答錯的地方，再試一次!`;
     } else {
-      summaryTitle.innerText = 'Keep Practicing! 💪';
-      summaryText.innerText = `You scored ${score} out of ${questionsData.length}. Click "Show Hint" to learn definitions and try again.`;
+      summaryTitle.innerText = '繼續努力! 💪';
+      summaryText.innerText = `你答對了${score}題，總共有${questionsData.length}題。點開"提示"，裡面有各單字的說明。 然後再試一次!`;
     }
 
     summaryCard.scrollIntoView({ behavior: 'smooth' });
