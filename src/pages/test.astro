@@ -1,8 +1,41 @@
 ---
 import Navigation from '../components/Navigation.astro';
 
+import QuizLayout from '../layouts/HubLayout.astro';
+import type { QuizData } from './quizzes/[slug].astro';
+
+const modules = import.meta.glob<{ default: QuizData }>('../data/quiz-*.json', {
+  eager: true,
+});
+
+const quizzes = Object.values(modules)
+  .map((mod) => mod.default)
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+
 ---
 
 <Navigation />
 
 A Sample Root.
+<QuizLayout
+  title="龍騰英語高一上學期字彙練習"
+  heading="龍騰英語高一上學期字彙練習"
+  subtitle="英語字彙填充題練習"
+  footerText="多作答、多練習，讓課文用到的英語單字加深印象。"
+>
+  <!-- Overview Banner -->
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="font-semibold text-slate-900 text-lg flex items-center gap-2">
+        <i class="fa-solid fa-layer-group text-indigo-500"></i> 全部練習題列表
+      </h2>
+      <p class="text-sm text-slate-600 mt-1">
+        點進去下面任何一個練習，直接開始作答複習。
+      </p>
+    </div>
+    <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-semibold">
+      {quizzes.length} {quizzes.length === 1 ? 'Quiz' : 'Quizzes'}
+    </span>
+  </div>
+
+</QuizLayout>
