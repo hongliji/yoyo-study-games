@@ -4,9 +4,11 @@ import Navigation from '../components/Navigation.astro';
 ---
 
 <Navigation />
-
+href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/quizzes/${quiz.slug}/`}
 <ul>
-<li><a href="/quizzes/quiz-01/">Quiz 01</a></li>
+<li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/quizzes/quiz-01`}>Quiz 01</a></li>
+<li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/quizzes/quiz-02`}>Quiz 02</a></li>
+<li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/quizzes/quiz-03`}>Quiz 03</a></li>
 <li><a href="/quizzes/quiz-02/">Quiz 02</a></li>
 <li><a href="/quizzes/quiz-03/">Quiz 03</a></li>
 </ul>
